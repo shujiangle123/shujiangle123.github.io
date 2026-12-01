@@ -1,19 +1,19 @@
 brand:
   name: 模型知识库
-  tagline: 个人维护的中文**模型知识库**，纯文本沉淀，本地优先检索。
+  tagline: 大语言模型私有化部署概念、架构图、实操命令与真实硬件案例归档。
 
 columns:
-  - title: 知识库分区
+  - title: 核心文档
     links:
       - { label: 知识库总览, url: /docs/ }
-      - { label: 模型与架构, url: /docs/models/ }
-      - { label: 推理与部署, url: /docs/inference/ }
-      - { label: 训练与微调, url: /docs/training/ }
-      - { label: 应用与工程, url: /docs/applications/ }
+      - { label: 私有化部署架构, url: /docs/architecture/ }
+      - { label: 部署概念与实操手册, url: /docs/concepts/ }
+      - { label: RTX PRO 6000 案例, url: /docs/cases/rtx-pro-6000/ }
+      - { label: 按现象排障, url: /docs/concepts/08-troubleshooting/ }
   - title: 索引与仓库
     links:
       - { label: 标签归档, url: /tags/ }
       - { label: 分类目录, url: /categories/ }
       - { label: 如何添加文档, url: /docs/how-to-add/ }
-      - { label: llms.txt 索引, url: /llms.txt }
+      - { label: 全文包 llms-full.txt, url: /docs/llms-full.txt }
       - { label: GitHub 仓库, url: https://github.com/shujiangle123/shujiangle123.github.io, external: true }

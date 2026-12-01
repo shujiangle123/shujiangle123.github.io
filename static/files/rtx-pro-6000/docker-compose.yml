@@ -1,0 +1,150 @@
+version: "3.8"
+
+services:
+  # ============================================================
+  # Qwen3.8-Flash-Next-FP8（180B MoE）
+  # ============================================================
+  qwen-vllm:
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:latest}
+    container_name: qwen3-flash-next-fp8
+    restart: unless-stopped
+    runtime: nvidia
+
+    ports:
+      - "${HOST_PORT:-8000}:${API_PORT:-8000}"
+
+    volumes:
+      # 挂载本地模型目录（只读）
+      - ${LOCAL_MODEL_DIR:-../models/Qwen3.8-Flash-Next-FP8}:/models/Qwen3.8-Flash-Next-FP8:ro
+
+    # 使用所有可用 GPU
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    shm_size: ${SHM_SIZE:-16g}
+
+    # vLLM 启动命令（使用本地模型路径）
+    command: >
+      --model /models/Qwen3.8-Flash-Next-FP8
+      --served-model-name qwen3-flash-next-fp8
+      --host 0.0.0.0
+      --port ${API_PORT:-8000}
+      --tensor-parallel-size ${TENSOR_PARALLEL_SIZE:-4}
+      --enable-expert-parallel
+      --gpu-memory-utilization ${GPU_MEMORY_UTILIZATION:-0.90}
+      --max-model-len ${MAX_MODEL_LEN:-32768}
+      --max-num-seqs ${MAX_NUM_SEQS:-64}
+      --dtype ${DTYPE:-auto}
+      --quantization ${QUANTIZATION:-fp8}
+      --trust-remote-code
+      --tool-call-parser qwen3_coder
+      --enable-auto-tool-choice
+      --reasoning-parser qwen3
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "3"
+
+  # ============================================================
+  # MiMo-V2.6-Flash-MOPD（小米 309B MoE）
+  # ============================================================
+  mimo-vllm:
+    image: ${MIMO_VLLM_IMAGE:-vllm/vllm-openai:mimo-v26-x86_64-cu130}
+    container_name: mimo-v2.6-flash-mopd
+    restart: unless-stopped
+    runtime: nvidia
+
+    ports:
+      - "${MIMO_HOST_PORT:-8001}:${MIMO_API_PORT:-8001}"
+
+    volumes:
+      - ${MIMO_LOCAL_MODEL_DIR:-../models/MiMo-V2.6-Flash-MOPD}:/models/MiMo-V2.6-Flash-MOPD:ro
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    shm_size: ${MIMO_SHM_SIZE:-32g}
+
+    command: >
+      --model /models/MiMo-V2.6-Flash-MOPD
+      --served-model-name ${MIMO_SERVED_MODEL_NAME:-mimo-v2.6-flash-mopd}
+      --host 0.0.0.0
+      --port ${MIMO_API_PORT:-8001}
+      --tensor-parallel-size ${MIMO_TENSOR_PARALLEL_SIZE:-4}
+      --enable-expert-parallel
+      --trust-remote-code
+      --gpu-memory-utilization ${MIMO_GPU_MEMORY_UTILIZATION:-0.95}
+      --max-model-len ${MIMO_MAX_MODEL_LEN:-32768}
+      --max-num-seqs ${MIMO_MAX_NUM_SEQS:-64}
+      --dtype ${MIMO_DTYPE:-auto}
+      --quantization ${MIMO_QUANTIZATION:-fp8}
+      --tool-call-parser mimo
+      --enable-auto-tool-choice
+      --reasoning-parser mimo
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "3"
+
+  # ============================================================
+  # DeepSeek-V4-Flash（MoE，CUDA 13.0 专用镜像）
+  # ============================================================
+  deepseek-vllm:
+    image: ${DEEPSEEK_VLLM_IMAGE:-vllm/vllm-openai:deepseekv4-cu130}
+    container_name: deepseek-v4-flash
+    restart: unless-stopped
+    runtime: nvidia
+
+    ports:
+      - "${DEEPSEEK_HOST_PORT:-8002}:${DEEPSEEK_API_PORT:-8002}"
+
+    volumes:
+      - ${DEEPSEEK_LOCAL_MODEL_DIR:-../models/DeepSeek-V4-Flash}:/models/DeepSeek-V4-Flash:ro
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    shm_size: ${DEEPSEEK_SHM_SIZE:-32g}
+
+    command: >
+      --model /models/DeepSeek-V4-Flash
+      --served-model-name ${DEEPSEEK_SERVED_MODEL_NAME:-deepseek-v4-flash}
+      --host 0.0.0.0
+      --port ${DEEPSEEK_API_PORT:-8002}
+      --tensor-parallel-size ${DEEPSEEK_TENSOR_PARALLEL_SIZE:-4}
+      --enable-expert-parallel
+      --trust-remote-code
+      --gpu-memory-utilization ${DEEPSEEK_GPU_MEMORY_UTILIZATION:-0.95}
+      --max-model-len ${DEEPSEEK_MAX_MODEL_LEN:-32768}
+      --max-num-seqs ${DEEPSEEK_MAX_NUM_SEQS:-64}
+      --dtype ${DEEPSEEK_DTYPE:-auto}
+      --quantization ${DEEPSEEK_QUANTIZATION:-fp8}
+      --tool-call-parser ${DEEPSEEK_TOOL_CALL_PARSER:-deepseek_v3}
+      --enable-auto-tool-choice
+      --reasoning-parser ${DEEPSEEK_REASONING_PARSER:-deepseek_v3}
+      --kv-cache-dtype ${DEEPSEEK_KV_CACHE_DTYPE:-fp8}
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "3"

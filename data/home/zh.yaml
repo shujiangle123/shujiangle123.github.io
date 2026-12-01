@@ -2,39 +2,34 @@ sections: [hero, cards]
 
 hero:
   align: center
-  eyebrow: 中文模型知识库
+  eyebrow: 大语言模型私有化部署 · 中文知识库
   title_lines:
     - words: [{ text: 模型知识库 }]
-  lead: 按主题整理大语言模型原理、推理部署、训练微调与工程应用文档，支持中文全文检索、数学公式、图表与深浅色阅读。
-  note: 按 / 或 Ctrl+K 随时检索全部模型文档
+  lead: 覆盖私有化部署分层架构、GPU 架构与 NVIDIA 官方驱动安装、显存与 KV Cache 估算、vLLM 参数压测，以及 4×RTX PRO 6000 真实多模型部署案例。
+  note: 按 / 或 Ctrl+K 随时检索参数、报错现象与命令
   note_icon: fa-solid fa-magnifying-glass
   actions:
-    - { label: 进入知识库, url: docs/, icon: fa-solid fa-book-open, style: primary }
-    - { label: 如何添加文档, url: docs/how-to-add/, icon: fa-solid fa-plus, style: ghost }
+    - { label: 阅读实操手册, url: docs/concepts/, icon: fa-solid fa-book-open, style: primary }
+    - { label: 查看部署案例, url: docs/cases/rtx-pro-6000/, icon: fa-solid fa-server, style: ghost }
 
 cards:
-  eyebrow: 知识分区
-  title: 按专题浏览与存放文档
-  columns: 4
-  link_label: 进入目录
+  eyebrow: 核心内容
+  title: 按场景快速进入文档
+  columns: 3
+  link_label: 打开章节
   items:
-    - title: 模型与架构
-      meta: models/
-      icon: fa-solid fa-brain
-      desc: 底座模型、架构原理、参数规格与能力对比文档。
-      url: docs/models/
-    - title: 推理与部署
-      meta: inference/
+    - title: 私有化部署架构
+      meta: 分层总览 + 架构图
+      icon: fa-solid fa-diagram-project
+      desc: 涵盖网关、RAG、容器编排、nvidia-container-toolkit、驱动层与 DCGM 监控的完整架构图与可编辑源文件。
+      url: docs/architecture/
+    - title: 部署概念与实操手册
+      meta: 8 章速查
+      icon: fa-solid fa-book
+      desc: 从模型文件、SM 架构与驱动安装、显存估算、下载校验，到 vLLM 调度、性能压测与 10 类故障速查。
+      url: docs/concepts/
+    - title: RTX PRO 6000 案例
+      meta: 4×98GB · 3 模型
       icon: fa-solid fa-server
-      desc: 推理引擎、量化加速、显存估算与服务部署笔记。
-      url: docs/inference/
-    - title: 训练与微调
-      meta: training/
-      icon: fa-solid fa-sliders
-      desc: 数据集构建、SFT、LoRA、对齐训练与效果评测记录。
-      url: docs/training/
-    - title: 应用与工程
-      meta: applications/
-      icon: fa-solid fa-cubes
-      desc: 提示工程、RAG 检索、Agent 编排与工具集成实践。
-      url: docs/applications/
+      desc: DeepSeek-V4-Flash、Qwen3.8 与 MiMo-V2.6 的完整 Docker Compose、环境变量、启停脚本与接口测试集。
+      url: docs/cases/rtx-pro-6000/

@@ -11,7 +11,7 @@ languages:
     weight: 1
     title: 模型知识库
     params:
-      description: 聚焦大语言模型、推理部署、训练微调与工程应用的中文模型知识库
+      description: 大语言模型私有化部署架构、GPU 驱动与 CUDA 兼容、显存估算、vLLM 调度压测与硬件部署案例库
     menus:
       main:
         - identifier: docs
@@ -20,34 +20,34 @@ languages:
           weight: 10
           params:
             icon: fa-solid fa-book-open
-        - identifier: docs-models
+        - identifier: docs-arch
           parent: docs
-          name: 模型与架构
-          pageRef: /docs/models
+          name: 部署架构
+          pageRef: /docs/architecture
           weight: 10
           params:
-            icon: fa-solid fa-brain
-        - identifier: docs-inference
+            icon: fa-solid fa-diagram-project
+        - identifier: docs-concepts
           parent: docs
-          name: 推理与部署
-          pageRef: /docs/inference
+          name: 概念与实操手册
+          pageRef: /docs/concepts
           weight: 20
           params:
-            icon: fa-solid fa-server
-        - identifier: docs-training
+            icon: fa-solid fa-book
+        - identifier: docs-cases
           parent: docs
-          name: 训练与微调
-          pageRef: /docs/training
+          name: 部署案例
+          pageRef: /docs/cases
           weight: 30
           params:
-            icon: fa-solid fa-sliders
-        - identifier: docs-applications
+            icon: fa-solid fa-server
+        - identifier: docs-debug
           parent: docs
-          name: 应用与工程
-          pageRef: /docs/applications
+          name: 按现象排障
+          pageRef: /docs/concepts/08-troubleshooting
           weight: 40
           params:
-            icon: fa-solid fa-cubes
+            icon: fa-solid fa-wrench
         - identifier: tags
           name: 标签
           pageRef: /tags
