@@ -1,0 +1,42 @@
+sections: [hero, cards, cta]
+
+hero:
+  align: center
+  eyebrow: 中文博客 · 知识库
+  title_lines:
+    - words: [{ text: 记录思考，沉淀知识。 }]
+  lead: 以纯文本写作与本地优先的方式整理文章、专题笔记与实践记录，支持全文检索、暗色模式与六套阅读风格。
+  note: 按 / 或 Ctrl+K 随时唤出命令面板与中文全文搜索
+  note_icon: fa-solid fa-magnifying-glass
+  actions:
+    - { label: 阅读博客, url: blog/, icon: fa-solid fa-feather-pointed, style: primary }
+    - { label: 浏览知识库, url: docs/, icon: fa-solid fa-book-open, style: ghost }
+
+cards:
+  eyebrow: 站点栏目
+  title: 按阅读方式进入内容
+  columns: 3
+  link_label: 进入栏目
+  items:
+    - title: 博客文章
+      meta: 时间线
+      icon: fa-solid fa-feather-pointed
+      desc: 按日期归档的随笔、实践复盘与连载系列，支持列表、卡片与表格视图切换。
+      url: blog/
+    - title: 知识库
+      meta: 结构化
+      icon: fa-solid fa-book-open
+      desc: 按主题目录组织的长期笔记、建站指南与写作速查，配备侧栏树与页内目录。
+      url: docs/
+    - title: 标签与系列
+      meta: 交叉索引
+      icon: fa-solid fa-tags
+      desc: 横跨目录按主题标签、文章分类与连载系列快速定位相关内容。
+      url: tags/
+
+cta:
+  title: 开始写下你的第一篇文章
+  text: 站点配置集中在根目录的 hugo.yml 与 data/ 目录，随时可以替换站名、作者与域名。
+  label: 查看建站与定制指南
+  url: docs/guide/customize/
+  style: primary

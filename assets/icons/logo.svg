@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="站点标识">
+  <style>
+    .bg { fill: #1d588c; }
+    .fg { fill: #ffffff; }
+    .dot { fill: #d97706; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #3b82f6; }
+      .dot { fill: #fbbf24; }
+    }
+  </style>
+  <rect class="bg" x="2" y="2" width="28" height="28" rx="7"/>
+  <path class="fg" d="M9.5 10.5h13v2.5h-13zm0 4.75h9.5v2.5h-9.5zm0 4.75h11v2.5h-11z"/>
+  <circle class="dot" cx="22.5" cy="16.5" r="2.2"/>
+</svg>

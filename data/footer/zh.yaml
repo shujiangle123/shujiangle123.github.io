@@ -1,0 +1,22 @@
+brand:
+  name: 我的中文博客
+  tagline: 基于 **Hugo** 与 **OINK** 主题构建的中文个人博客与知识库。
+  slogan: 纯文本写作，本地优先，专注阅读体验。
+
+columns:
+  - title: 栏目
+    links:
+      - { label: 博客文章, url: /blog/ }
+      - { label: 知识库, url: /docs/ }
+      - { label: 关于本站, url: /about/ }
+  - title: 索引
+    links:
+      - { label: 标签归档, url: /tags/ }
+      - { label: 分类目录, url: /categories/ }
+      - { label: 连载系列, url: /series/ }
+  - title: 订阅与工具
+    links:
+      - { label: 博客 RSS, url: /blog/index.xml }
+      - { label: llms.txt 索引, url: /llms.txt }
+      - { label: GitHub 仓库, url: https://github.com/shujiangle123/shujiangle123.github.io, external: true }
+      - { label: OINK 官方文档, url: https://oink.pgsty.com/zh/docs/, external: true }
