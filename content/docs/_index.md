@@ -1,14 +1,13 @@
 ---
-title: 知识库
+title: 模型知识库
 linkTitle: 知识库
-description: 按主题目录组织的建站指南、日常写作流程与长期专题笔记。
+description: 按主题目录组织的模型文档，涵盖架构原理、推理部署、训练微调与工程应用。
 type: docs
 icon: fa-solid fa-book-open
 sidebar_root_for: self
 outputs: [HTML, print, RSS, markdown, LLMSFULL]
 cascade:
   type: docs
-  categories: [知识库]
 ---
 
-知识库用于沉淀结构化、可持续迭代的长期文档与专题笔记。你可以从下方入口按主题浏览，或使用侧栏目录树与键盘 {{< kbd "Q" >}} / {{< kbd "E" >}} 顺序翻阅；整套知识库也通过 `/docs/llms-full.txt` 合并为单文件纯文本包。
+所有文档按主题存放在 `content/docs/` 下，支持左侧目录树浏览、右侧页内大纲、中文全文检索（{{< kbd "/" >}} 或 {{< kbd "Ctrl" "K" >}}）、公式与流程图渲染，以及整库纯文本索引 `/docs/llms-full.txt`。

@@ -1,22 +1,19 @@
 brand:
-  name: 我的中文博客
-  tagline: 基于 **Hugo** 与 **OINK** 主题构建的中文个人博客与知识库。
-  slogan: 纯文本写作，本地优先，专注阅读体验。
+  name: 模型知识库
+  tagline: 个人维护的中文**模型知识库**，纯文本沉淀，本地优先检索。
 
 columns:
-  - title: 栏目
+  - title: 知识库分区
     links:
-      - { label: 博客文章, url: /blog/ }
-      - { label: 知识库, url: /docs/ }
-      - { label: 关于本站, url: /about/ }
-  - title: 索引
+      - { label: 知识库总览, url: /docs/ }
+      - { label: 模型与架构, url: /docs/models/ }
+      - { label: 推理与部署, url: /docs/inference/ }
+      - { label: 训练与微调, url: /docs/training/ }
+      - { label: 应用与工程, url: /docs/applications/ }
+  - title: 索引与仓库
     links:
       - { label: 标签归档, url: /tags/ }
       - { label: 分类目录, url: /categories/ }
-      - { label: 连载系列, url: /series/ }
-  - title: 订阅与工具
-    links:
-      - { label: 博客 RSS, url: /blog/index.xml }
+      - { label: 如何添加文档, url: /docs/how-to-add/ }
       - { label: llms.txt 索引, url: /llms.txt }
       - { label: GitHub 仓库, url: https://github.com/shujiangle123/shujiangle123.github.io, external: true }
-      - { label: OINK 官方文档, url: https://oink.pgsty.com/zh/docs/, external: true }

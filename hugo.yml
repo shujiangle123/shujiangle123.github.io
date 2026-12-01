@@ -1,4 +1,4 @@
-title: 我的中文博客
+title: 模型知识库
 baseURL: https://shujiangle123.github.io/
 defaultContentLanguage: zh
 hasCJKLanguage: true
@@ -9,55 +9,55 @@ languages:
     label: 简体中文
     locale: zh-CN
     weight: 1
-    title: 我的中文博客
+    title: 模型知识库
     params:
-      description: 基于 Hugo 与 OINK 构建的中文个人博客与知识库
-      time_format_blog: 2006年1月2日
+      description: 聚焦大语言模型、推理部署、训练微调与工程应用的中文模型知识库
     menus:
       main:
-        - identifier: blog
-          name: 博客
-          pageRef: /blog
-          weight: 10
-          params:
-            icon: fa-solid fa-feather-pointed
         - identifier: docs
           name: 知识库
           pageRef: /docs
-          weight: 20
-          params:
-            icon: fa-solid fa-book-open
-        - identifier: docs-guide
-          parent: docs
-          name: 使用指南
-          pageRef: /docs/guide
           weight: 10
           params:
-            icon: fa-solid fa-compass
-        - identifier: docs-notes
+            icon: fa-solid fa-book-open
+        - identifier: docs-models
           parent: docs
-          name: 专题笔记
-          pageRef: /docs/notes
+          name: 模型与架构
+          pageRef: /docs/models
+          weight: 10
+          params:
+            icon: fa-solid fa-brain
+        - identifier: docs-inference
+          parent: docs
+          name: 推理与部署
+          pageRef: /docs/inference
           weight: 20
           params:
-            icon: fa-solid fa-note-sticky
+            icon: fa-solid fa-server
+        - identifier: docs-training
+          parent: docs
+          name: 训练与微调
+          pageRef: /docs/training
+          weight: 30
+          params:
+            icon: fa-solid fa-sliders
+        - identifier: docs-applications
+          parent: docs
+          name: 应用与工程
+          pageRef: /docs/applications
+          weight: 40
+          params:
+            icon: fa-solid fa-cubes
         - identifier: tags
           name: 标签
           pageRef: /tags
-          weight: 30
+          weight: 20
           params:
             icon: fa-solid fa-tags
-        - identifier: about
-          name: 关于
-          pageRef: /about
-          weight: 40
-          params:
-            icon: fa-solid fa-circle-info
 
 taxonomies:
   category: categories
   tag: tags
-  series: series
 
 # OINK 原生 Markdown 组件与数学公式必需的 Goldmark 前置配置
 markup:
@@ -100,10 +100,8 @@ params:
     sidebar_item_overflow: wrap
     backlinks: true
     image_zoom: true
-    pager_types: [docs, book, blog]
-    quick_links: [blog, docs, tags, about]
-    blog_index: list
-    blog_index_toggle: true
+    pager_types: [docs]
+    quick_links: [docs, tags]
 
 outputs:
   home: [HTML, markdown, LLMS, NAVJSON]
